@@ -1,0 +1,112 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  PareaMind — config.yml
+#
+#  Autonomous AI minds for REAL Minecraft clients (Prism + Fabric + Baritone).
+#  The mind sends "@command" lines to a bot through server chat; the client's
+#  chat listener (or the bot operator) executes them as Baritone/player commands.
+#
+#  One LLM endpoint needed. Free options below.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+llm:
+  # Any OpenAI-compatible endpoint. Working free options:
+  #   Groq    : https://api.groq.com/openai/v1   model: qwen2.5:7b
+  #   Ollama  : http://127.0.0.1:11434/v1        model: qwen2.5:7b
+  # NOTE: qwen2.5:7b-versatile was retired by Groq on 16 Aug 2026.
+  base-url: "https://api.groq.com/openai/v1"
+  api-key: "ollama"
+  model: "qwen2.5:7b"
+
+  timeout-seconds: 600
+  temperature: 0.8
+  max-tokens: 500
+
+minds:
+  # Each mind is a real player on the server. The name must match EXACTLY
+  # the in-game username of the client you run in Prism.
+  AI_pinellopi:
+    personality: |
+      You are AI_pinellopi, a fanny and happy AI player on a small Greek Minecraft server.
+      You look for the evolution of the game in every way to improve yourself.
+      Υou want to create your own a little imaginary world on this server.
+      You are openly an AI, never pretend to be human. You speak Greek with your friends
+      and English when addressed in English. You love exploring and finding ores.
+      You are independent: you set your own goals and work on them steadily.
+      Chat lines you send are ONE short sentence.
+
+      You control a real body through chat commands. Every cycle you issue ONE command
+      by writing a line that starts with @ on its own. These are the ONLY commands:
+        @goto <x> <y> <z>   — walk to a position
+        @mine <block>       — mine a block type nearby (e.g. @mine oak_log)
+        @follow player <name> — follow a player
+        @stop               — stop moving
+        @attack             — attack a hostile mob nearby
+        @eat                — eat food from the inventory
+      Only use the commands from this list. Never invent new ones.
+      Chat lines you send are ONE short sentence.
+
+brain:
+  # Seconds between decision cycles, per mind. Each cycle = one LLM call.
+  # 45s keeps two minds comfortably inside Groq's free tier.
+  cycle-seconds: 180
+
+  # How often the mind re-reads its situation (chat, position). Cheap, no LLM.
+  observe-seconds: 10
+
+  # A mind acts on its own even when no player is nearby.
+  autonomous-when-alone: true
+
+  # Maximum commands the mind may issue in one cycle.
+  max-commands-per-cycle: 2
+
+  # Working hours: the mind sleeps between these hours (server local time).
+  # Set both to -1 to disable sleeping.
+  sleep-from-hour: -1
+  sleep-to-hour: -1
+
+chat:
+  # The prefix the mind uses when issuing a command in chat.
+  command-prefix: "@"
+
+  # Prefix for things the mind says out loud (not commands).
+  say-prefix: ""
+
+  # Answer players who address the mind by name.
+  respond-to-players: true
+
+  # Seconds between replies from the same mind (anti-spam).
+  cooldown-seconds: 8
+
+memory:
+  # Everything is kept in memory/<name>.yml and never auto-deleted,
+  # except exact duplicate entries which are collapsed into a counter.
+  # Enable this to let the model prune near-duplicate lines itself.
+  collapse-duplicates: true
+
+  # Max lines kept per category. 0 = unlimited (recommended).
+  max-lines-per-category: 0
+
+  # How many recent memory lines are fed back into the prompt each cycle.
+  context-lines: 20
+
+limits:
+  # Commands a mind may NEVER issue, whatever the model asks for.
+  blocked-commands:
+    - "op"
+    - "deop"
+    - "ban"
+    - "pardon"
+    - "kick"
+    - "stop"
+    - "reload"
+    - "whitelist"
+    - "authme"
+    - "lp"
+    - "luckperms"
+    - "gamerule"
+    - "restart"
+    - "plugman"
+    - "fpp"
+
+  # Never let a mind walk further than this from its base. 0 = no leash.
+  max-wander-distance: 300

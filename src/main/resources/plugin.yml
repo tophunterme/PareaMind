@@ -1,0 +1,20 @@
+name: PareaMind
+version: 1.0.0
+main: gr.parea.mind.PareaMind
+api-version: '1.21'
+description: "Autonomous AI minds for real Minecraft clients driven by Baritone."
+softdepend: [ Vault, LuckPerms, PlaceholderAPI ]
+
+commands:
+  pm:
+    description: PareaMind main command
+    usage: /pm <status|reload|mind|forget|goals|tell>
+    aliases: [ pareamind ]
+
+permissions:
+  pm.admin:
+    description: Full access to PareaMind
+    default: op
+  pm.use:
+    description: Talk to the minds
+    default: true

@@ -26,6 +26,10 @@ Survival — hunting, eating, sleeping, and keeping its inventory.
 Autonomy — `autonomous-when-alone: true`: no player needs to be online.
 Safety limits — command blocklist and a wander leash, enforced by the
 plugin regardless of what the model asks for.
+See it running
+![The mind underground with the stone set it crafted](Images/2026-11-23_09.58.59.png)
+![Baritone executing the mind's commands in real time](Images/2026-11-23_09.24.49.png)
+More screenshots and what they show: Images/
 Requirements
 	
 Server	Paper-based 1.21.11 (Paper API 1.21.8)

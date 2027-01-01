@@ -6,8 +6,8 @@ The mind is inside its own mine, mid-shift. In the hotbar: a full stone set it
 crafted and equipped itself — sword, pickaxe, shovel, axe — plus apples,
 charcoal, cobblestone and dirt. This is the loop doing its job: gather, craft,
 wear, eat, keep digging.
-Server panel on the right shows the account it is driving, online count and the
-world it is playing in.
+The server panel on the right shows the account it is driving, the online count
+and the world it is playing in.
 `2026-11-23_09.24.49.png` — Baritone executing
 On the surface, at night. Bottom-left, the two lines that matter:
 ```
@@ -23,7 +23,8 @@ The in-game name visible in these shots is not the one in the example config.
 PareaMind is not tied to a single account: any client running under the username
 declared in `config.yml` becomes that mind's body.
 Adding more
-Images in this folder are referenced from the main README. To add one:
+From the repository root, reference an image like this:
 ```markdown
-![Caption](images/your-file.png)
+![Caption](Images/your-file.png)
 ```
+The folder is `Images` with a capital I — GitHub paths are case-sensitive.

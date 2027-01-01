@@ -11,7 +11,7 @@
 llm:
   # Any OpenAI-compatible endpoint. Working free options:
   #   Groq    : https://api.groq.com/openai/v1   model: qwen2.5:7b
-  #   Ollama  : http://127.0.0.............      model: qwen2.5:7b
+  #   Ollama  : http://127.0.0.1                 model: qwen2.5:7b
   # NOTE: qwen2.5:7b-versatile was retired by Groq on 16 Aug 2026.
   base-url: "https://api.groq.com/openai/v1"
   api-key: "ollama"

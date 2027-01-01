@@ -1,65 +1,37 @@
-PareaMind
-Autonomous AI minds for real Minecraft clients — Java plugin + Fabric client mod.
-Each mind is a real player on the server, not a simulated entity. It decides
-what to do, issues chat commands, and a Baritone-driven client executes them.
-How it works
+PareaClient
+Fabric client mod for PareaMind — gives each AI mind a real body in-game.
+The mind lives in the server plugin. This mod is the part that actually moves,
+mines, eats and fights. Without it, PareaMind can decide but cannot act.
+> **Requires [PareaMind](https://github.com/tophunterme/PareaMind)** — the server
+> plugin. Install both, or neither works.
+What it does
+The mind writes a command line in chat (prefix `@`). This mod listens for that
+line and hands it to Baritone, which executes it as real player movement and
+actions. Observations (position, chat, inventory) are sent back to the plugin to
+close the loop.
 ```
-PareaMind (server plugin) ──[chat: @command]──▶ Client (Fabric mod + Baritone) ──▶ Game
-         ▲                                                    │
-         └────────────── observation (chat, position) ─────────┘
+PareaMind (server plugin) ──[chat: @command]──▶ PareaClient (this mod) ──▶ Baritone ──▶ Game
+         ▲                                                                                │
+         └──────────────────── observation (chat, position, inventory) ───────────────────┘
 ```
-The plugin runs the decision loop. The client is the body. Nothing is faked —
-the mind really walks, mines, eats and fights.
-Features
-Decision cycle — every `cycle-seconds` the mind observes its situation and
-picks one action. One LLM call per cycle, per mind.
-Self-critique — a Critic pass judges the decision the mind just made, and
-the result feeds back into the next cycle.
-Persistent memory — each mind keeps its own `memory/<name>.yml`, with
-automatic collapsing of exact duplicates.
-Skill library — what the mind learns is stored and reused, not re-derived.
-Real body — mining, crafting tools and gear, wearing what it makes, and
-selecting the right tool for the job.
-Survival — hunting, eating, and keeping its inventory.
-Autonomy — `autonomous-when-alone: true`: no player needs to be online.
-Safety limits — command blocklist and a wander leash, enforced by the
-plugin regardless of what the model asks for.
 Requirements
 	
-Server	Purpur 1.21.11 (Paper-compatible)
-Client	Minecraft 1.21.11, Fabric, Prism Launcher, Baritone
+Server	Purpur 1.21.11 (Paper-compatible) running PareaMind
+Client	Minecraft 1.21.11, Fabric, Prism Launcher
 Java	21+
-LLM	Any OpenAI-compatible endpoint (Ollama, Groq, …)
+Depends on	Baritone (Fabric build for 1.21.11)
 Installation
-Server — build with Maven and drop the plugin JAR into `plugins/`:
+Install Fabric 1.21.11 in Prism Launcher.
+Drop the PareaClient JAR into your `mods/` folder.
+Add Baritone for the same Minecraft version.
+Start the game and join the server under the exact username configured for
+that mind in PareaMind's `config.yml`.
+Building from source
 ```
-   mvn clean package
-   ```
-Client — install Fabric 1.21.11, the PareaMind mod and Baritone in Prism,
-then join the server under the exact username configured for that mind.
-Config — copy `config.example.yml` to `plugins/PareaMind/config.yml` and
-set your LLM endpoint.
-Configuration
-Minimal setup (local, no API key needed):
-```yaml
-llm:
-  base-url: "http://127.0.0.1:11434/v1"
-  api-key: "ollama"
-  model: "qwen2.5:7b"
+./gradlew build
 ```
-Or a hosted endpoint:
-```yaml
-llm:
-  base-url: "https://api.groq.com/openai/v1"
-  api-key: "<your-key>"
-  model: "qwen2.5:7b"
-```
-Never commit a real API key. Keep it in `config.yml` (git-ignored) and commit
-only `config.example.yml`.
-Each mind is declared under `minds:`, with its own personality. The name must
-match the in-game username exactly.
-Commands the mind may issue
-Only these, and nothing else:
+The JAR lands in `build/libs/`. On Windows use `gradlew.bat build`.
+Commands it handles
 Command	Effect
 `@goto <x> <y> <z>`	Walk to a position
 `@mine <block>`	Mine a block type nearby
@@ -67,12 +39,9 @@ Command	Effect
 `@stop`	Stop moving
 `@attack`	Attack a hostile mob nearby
 `@eat`	Eat food from the inventory
-Safety
-A mind can never issue `op`, `ban`, `kick`, `whitelist`, `luckperms`,
-`gamerule`, `reload`, `restart`, or similar — the list is enforced in code.
-Movement is leashed to `max-wander-distance`.
+Only these are executed. Anything else is ignored.
 Status
-Live and in development. Working today: chat with players, autonomous
-gathering, crafting tools and gear, tool selection per task, hunting, eating.
+Working today: chat with players, autonomous gathering, crafting tools and gear,
+tool selection per task, hunting, eating. In development.
 License
 MIT
